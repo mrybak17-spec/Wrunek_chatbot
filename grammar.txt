@@ -1,0 +1,32 @@
+%import common.WS
+%ignore WS
+
+%ignore "?"
+
+start: list_question
+     | book_question
+     | cancel_question
+     | status_question
+
+WHAT: "what"
+ARE: "are"
+MY: "my"
+CLASSES: "classes"
+BOOK: "book" | "reserve"
+CANCEL: "cancel" | "unbook"
+IS: "is"
+THE: "the"
+BOOKED: "booked"
+
+NAME: /[a-z_]+/
+
+list_question: WHAT ARE MY CLASSES
+
+book_question: BOOK NAME
+             | BOOK THE NAME
+
+cancel_question: CANCEL NAME
+               | CANCEL THE NAME
+
+status_question: IS NAME BOOKED
+               | IS THE NAME BOOKED
